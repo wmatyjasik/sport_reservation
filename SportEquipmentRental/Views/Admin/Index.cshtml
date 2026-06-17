@@ -1,0 +1,80 @@
+﻿@model SportEquipmentRental.Models.ViewModels.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Panel administracyjny";
+}
+
+<section class="py-5">
+    <div class="container">
+        <h1 class="section-title">Panel administracyjny</h1>
+        <p class="section-subtitle">Przegląd systemu rezerwacji</p>
+
+        <div class="row g-3 mb-5">
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">@Model.TotalEquipment</div>
+                    <div class="text-muted">Sprzęty w systemie</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">@Model.TotalReservations</div>
+                    <div class="text-muted">Wszystkie rezerwacje</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">@Model.PendingReservations</div>
+                    <div class="text-muted">Oczekujące</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">@Model.ActiveRentals</div>
+                    <div class="text-muted">Aktualnie wydane</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <a asp-controller="Admin" asp-action="Equipment" class="btn btn-primary-custom w-100 py-3">
+                    <i class="fa-solid fa-box me-2"></i>Zarządzaj sprzętem
+                </a>
+            </div>
+            <div class="col-md-6">
+                <a asp-controller="Admin" asp-action="Reservations" class="btn btn-primary-custom w-100 py-3">
+                    <i class="fa-solid fa-calendar-days me-2"></i>Zarządzaj rezerwacjami
+                </a>
+            </div>
+        </div>
+
+        <h4 class="fw-bold mb-3">Ostatnie rezerwacje</h4>
+        <div class="table-responsive">
+            <table class="table align-middle bg-white rounded-3 shadow-sm overflow-hidden admin-table">
+                <thead>
+                    <tr>
+                        <th>Sprzęt</th>
+                        <th>Od</th>
+                        <th>Do</th>
+                        <th>Ilość</th>
+                        <th>Status</th>
+                        <th>Data złożenia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model.RecentReservations)
+                    {
+                        <tr>
+                            <td>@(r.Equipment?.Name ?? "—")</td>
+                            <td>@r.StartDate.ToString("dd.MM.yyyy")</td>
+                            <td>@r.EndDate.ToString("dd.MM.yyyy")</td>
+                            <td>@r.Quantity</td>
+                            <td><span class="status-badge status-@r.Status">@r.Status</span></td>
+                            <td>@r.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

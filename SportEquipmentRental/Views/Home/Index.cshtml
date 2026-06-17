@@ -1,0 +1,83 @@
+﻿@{
+    ViewData["Title"] = "Strona główna";
+}
+
+<section class="hero-section">
+    <div class="container">
+        <h1>Wypożycz sprzęt sportowy <br class="d-none d-md-block" />w kilka kliknięć</h1>
+        <p>
+            Rowery, narty, kajaki, sprzęt kampingowy i wiele więcej. Sprawdź dostępność,
+            wybierz termin i zarezerwuj online – bez czekania, bez kolejek.
+        </p>
+        <a asp-controller="Equipment" asp-action="Index" class="btn btn-accent btn-lg">
+            <i class="fa-solid fa-magnifying-glass me-2"></i>Przeglądaj sprzęt
+        </a>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="container">
+        <div class="text-center">
+            <h2 class="section-title">Jak to działa?</h2>
+            <p class="section-subtitle">Prosty proces wypożyczenia w 3 krokach</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="icon-circle"><i class="fa-solid fa-magnifying-glass"></i></div>
+                    <h5 class="fw-bold mb-2">1. Wybierz sprzęt</h5>
+                    <p class="text-muted mb-0">Przeglądaj dostępny sprzęt sportowy podzielony na kategorie i wybierz to, czego potrzebujesz.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="icon-circle"><i class="fa-solid fa-calendar-check"></i></div>
+                    <h5 class="fw-bold mb-2">2. Zarezerwuj termin</h5>
+                    <p class="text-muted mb-0">Wybierz datę odbioru i zwrotu. System automatycznie sprawdzi dostępność sprzętu w tym terminie.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="icon-circle"><i class="fa-solid fa-handshake"></i></div>
+                    <h5 class="fw-bold mb-2">3. Odbierz sprzęt</h5>
+                    <p class="text-muted mb-0">Po potwierdzeniu rezerwacji przez wypożyczalnię, odbierz sprzęt w wyznaczonym terminie.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="pb-5">
+    <div class="container">
+        <div class="text-center">
+            <h2 class="section-title">Popularne kategorie</h2>
+            <p class="section-subtitle">Coś dla każdego sportowca</p>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-6 col-md-3">
+                <div class="feature-card">
+                    <div class="icon-circle"><i class="fa-solid fa-person-biking"></i></div>
+                    <h6 class="fw-bold mb-0">Rowery</h6>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="feature-card">
+                    <div class="icon-circle"><i class="fa-solid fa-person-skiing"></i></div>
+                    <h6 class="fw-bold mb-0">Narty i Snowboard</h6>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="feature-card">
+                    <div class="icon-circle"><i class="fa-solid fa-person-swimming"></i></div>
+                    <h6 class="fw-bold mb-0">Sporty wodne</h6>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="feature-card">
+                    <div class="icon-circle"><i class="fa-solid fa-campground"></i></div>
+                    <h6 class="fw-bold mb-0">Camping</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

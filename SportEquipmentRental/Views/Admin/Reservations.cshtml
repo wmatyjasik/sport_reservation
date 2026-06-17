@@ -1,0 +1,81 @@
+﻿@model List<SportEquipmentRental.Models.Reservation>
+@{
+    ViewData["Title"] = "Zarządzanie rezerwacjami";
+    var statuses = Enum.GetValues(typeof(SportEquipmentRental.Models.ReservationStatus));
+}
+
+<section class="py-5">
+    <div class="container">
+        <h1 class="section-title">Zarządzanie rezerwacjami</h1>
+        <p class="section-subtitle">Przegląd i zmiana statusu rezerwacji klientów</p>
+
+        <form method="get" asp-action="Reservations" class="row g-2 mb-4">
+            <div class="col-md-3">
+                <select name="status" class="form-select" onchange="this.form.submit()">
+                    <option value="">Wszystkie statusy</option>
+                    @foreach (var s in statuses)
+                    {
+                        if (ViewBag.SelectedStatus != null && ViewBag.SelectedStatus.ToString() == s.ToString())
+                        {
+                            <option value="@s" selected>@s</option>
+                        }
+                        else
+                        {
+                            <option value="@s">@s</option>
+                        }
+                    }
+                </select>
+            </div>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table align-middle bg-white rounded-3 shadow-sm overflow-hidden admin-table">
+                <thead>
+                    <tr>
+                        <th>Sprzęt</th>
+                        <th>Od</th>
+                        <th>Do</th>
+                        <th>Ilość</th>
+                        <th>Koszt</th>
+                        <th>Status</th>
+                        <th>Zmień status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@(r.Equipment?.Name ?? "—")</td>
+                            <td>@r.StartDate.ToString("dd.MM.yyyy")</td>
+                            <td>@r.EndDate.ToString("dd.MM.yyyy")</td>
+                            <td>@r.Quantity</td>
+                            <td>@r.TotalCost.ToString("0.00") zł</td>
+                            <td><span class="status-badge status-@r.Status">@r.Status</span></td>
+                            <td>
+                                <form asp-controller="Admin" asp-action="UpdateReservationStatus" method="post" class="d-flex gap-1">
+                                    <input type="hidden" name="id" value="@r.Id" />
+                                    <select name="status" class="form-select form-select-sm">
+                                        @foreach (var s in statuses)
+                                        {
+                                            if (s.ToString() == r.Status.ToString())
+                                            {
+                                                <option value="@s" selected>@s</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="@s">@s</option>
+                                            }
+                                        }
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-primary-custom">
+                                        <i class="fa-solid fa-check"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

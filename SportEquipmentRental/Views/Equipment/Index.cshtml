@@ -1,0 +1,79 @@
+﻿@model SportEquipmentRental.Models.ViewModels.EquipmentListViewModel
+@{
+    ViewData["Title"] = "Sprzęt sportowy";
+}
+
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h1 class="section-title">Dostępny sprzęt sportowy</h1>
+            <p class="section-subtitle">Znajdź idealny sprzęt na swoją przygodę</p>
+        </div>
+
+        <!-- Filtry i wyszukiwanie -->
+        <form method="get" asp-action="Index" class="row g-2 justify-content-center mb-5">
+            <div class="col-md-5">
+                <input type="text" name="search" value="@Model.SearchTerm" class="form-control"
+                       placeholder="Szukaj sprzętu (np. rower, narty...)" />
+            </div>
+            <div class="col-md-3">
+                <select name="category" class="form-select">
+                    <option value="Wszystkie">Wszystkie kategorie</option>
+                    @foreach (var cat in Model.Categories)
+                    {
+                        if (cat == Model.SelectedCategory)
+                        {
+                            <option value="@cat" selected>@cat</option>
+                        }
+                        else
+                        {
+                            <option value="@cat">@cat</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary-custom w-100">
+                    <i class="fa-solid fa-magnifying-glass me-1"></i>Szukaj
+                </button>
+            </div>
+        </form>
+
+        <!-- Lista sprzętu -->
+        @if (!Model.EquipmentList.Any())
+        {
+            <div class="text-center text-muted py-5">
+                <i class="fa-solid fa-circle-info fa-2x mb-3"></i>
+                <p>Nie znaleziono sprzętu spełniającego kryteria wyszukiwania.</p>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var item in Model.EquipmentList)
+                {
+                    <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+                        <div class="equipment-card card h-100">
+                            <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "/images/no-image.jpg" : item.ImageUrl)"
+                                 class="card-img-top" alt="@item.Name" />
+                            <div class="card-body d-flex flex-column">
+                                <span class="badge-category align-self-start mb-2">@item.Category</span>
+                                <h5 class="card-title fw-bold">@item.Name</h5>
+                                <p class="card-text text-muted small flex-grow-1">
+                                    @(item.Description?.Length > 80 ? item.Description.Substring(0, 80) + "..." : item.Description)
+                                </p>
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                    <span class="price-tag">@item.PricePerDay.ToString("0.00") zł<small class="text-muted fw-normal"> / dzień</small></span>
+                                </div>
+                                <a asp-controller="Equipment" asp-action="Details" asp-route-id="@item.Id"
+                                   class="btn btn-primary-custom w-100 mt-3">
+                                    Zobacz szczegóły
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>
